@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Landing page sections live in `src/components/site/`, one component per section, composed in `src/routes/index.tsx`. Why: single-page site navigated by hash anchors.
+- Business facts (name, phone, hours, communes, radius) come from `src/lib/site.ts`; never hard-code them in components. Why: one place to swap fictional details for real ones.
+- Colours and fonts are tokens in `src/styles.css` (navy = primary, cream = background, copper = accent); components use the tokens and the `copper` / `outlineNavy` button variants. Why: three-colour palette must stay consistent.
+- The callback form validates with `src/lib/callback.schema.ts` on both sides and submits through `submitCallbackRequest` (`src/lib/callback.functions.ts`), which inserts into `callback_requests` with the admin client, then calls `notifyOwner`. The table has no public access. Why: visitors must never read submissions.
+- Site copy is in French.
